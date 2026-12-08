@@ -1,0 +1,42 @@
+{
+  "name": "pokemon-auction-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack real-time multiplayer Pokémon Auction Game",
+  "scripts": {
+    "dev": "concurrently -n SERVER,CLIENT -c cyan,yellow \"npm.cmd run dev:server\" \"npm.cmd run dev:client\"",
+    "dev:server": "tsx watch server/index.ts",
+    "dev:client": "vite --host",
+    "build": "npm.cmd run build:client && npm.cmd run build:server",
+    "build:client": "vite build",
+    "build:server": "tsc -p tsconfig.server.json",
+    "start": "node dist/server/index.js",
+    "typecheck": "tsc -p tsconfig.client.json --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "lucide-react": "^0.511.0",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.8",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.2",
+    "@types/node": "^22.15.18",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.5.0",
+    "concurrently": "^9.1.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwindcss": "^4.1.8",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4"
+  }
+}
+
