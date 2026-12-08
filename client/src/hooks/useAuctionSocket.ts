@@ -7,7 +7,7 @@ import type {
   RoomStateSnapshot,
   SessionCredentials,
   WinnerCriteria,
-} from '@shared/types';
+} from '../../../shared/types';
 
 const SESSION_KEY = 'pokebid_session_v1';
 
@@ -78,7 +78,7 @@ export function useAuctionSocket() {
     let cancelled = false;
     setReconnecting(true);
 
-    const socket = io({
+    const socket = io(import.meta.env.VITE_SERVER_URL || undefined, {
       transports: ['websocket', 'polling'],
       reconnection: true,
       reconnectionAttempts: Infinity,
