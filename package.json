@@ -4,10 +4,10 @@
   "private": true,
   "description": "Full-stack real-time multiplayer Pokémon Auction Game",
   "scripts": {
-    "dev": "concurrently -n SERVER,CLIENT -c cyan,yellow \"npm.cmd run dev:server\" \"npm.cmd run dev:client\"",
+    "dev": "concurrently -n SERVER,CLIENT -c cyan,yellow \"npm run dev:server\" \"npm run dev:client\"",
     "dev:server": "tsx watch server/index.ts",
     "dev:client": "vite --host",
-    "build": "npm.cmd run build:client && npm.cmd run build:server",
+    "build": "npm run build:client && npm run build:server",
     "build:client": "vite build",
     "build:server": "tsc -p tsconfig.server.json",
     "start": "node dist/server/index.js",
@@ -21,6 +21,7 @@
     "socket.io": "^4.8.1",
     "socket.io-client": "^4.8.1"
   },
+
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.8",
     "@types/cors": "^2.8.17",
